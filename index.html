@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SiK3U — Sistem Informasi K3 Perusahaan</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- ══════════════════════════════════
+     LOGIN PAGE
+══════════════════════════════════ -->
+<div id="loginPage" class="login-page">
+  <div class="login-bg"></div>
+  <div class="login-card">
+    <div class="login-brand">
+      <div class="login-logo"><i class="bi bi-shield-check-fill"></i></div>
+      <h1>SiK3U</h1>
+      <p>Sistem Informasi Keselamatan &amp; Kesehatan Kerja</p>
+    </div>
+
+    <form id="loginForm">
+      <div class="mb-3">
+        <label class="form-label">Email / Username</label>
+        <div class="input-icon-wrap">
+          <i class="bi bi-person"></i>
+          <input type="text" class="form-control" id="loginUser" placeholder="admin@k3u.com" value="admin@k3u.com">
+        </div>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <div class="input-icon-wrap">
+          <i class="bi bi-lock"></i>
+          <input type="password" class="form-control" id="loginPass" placeholder="••••••••" value="admin123">
+          <span class="input-eye" onclick="togglePass()"><i class="bi bi-eye" id="eyeIcon"></i></span>
+        </div>
+      </div>
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="form-check">
+          <input class="form-check-input" type="checkbox" id="remember">
+          <label class="form-check-label" for="remember">Ingat saya</label>
+        </div>
+        <a href="#" class="forgot-link">Lupa password?</a>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 btn-login">
+        <i class="bi bi-box-arrow-in-right me-2"></i>Masuk ke Sistem
+      </button>
+    </form>
+
+    <div class="login-roles mt-4">
+      <p class="text-muted small mb-2" style="color:rgba(255,255,255,0.5)!important;">Login cepat sebagai:</p>
+      <div class="d-flex gap-2 flex-wrap justify-content-center">
+        <button class="btn btn-sm btn-outline-light" onclick="quickLogin('Admin')">Admin</button>
+        <button class="btn btn-sm btn-outline-warning" onclick="quickLogin('HSE Officer')">HSE Officer</button>
+        <button class="btn btn-sm btn-outline-success" onclick="quickLogin('Supervisor')">Supervisor</button>
+        <button class="btn btn-sm btn-outline-info" onclick="quickLogin('Employee')">Employee</button>
+      </div>
+    </div>
+
+    <div class="text-center mt-3">
+      <small style="color:rgba(255,255,255,0.35);">v2.4.0 &bull; &copy; 2024 SiK3U System</small>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════
+     MAIN APPLICATION
+══════════════════════════════════ -->
+<div id="mainApp" class="d-none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <i class="bi bi-shield-check-fill"></i>
+        <span class="sidebar-brand">SiK3U</span>
+      </div>
+      <button class="sidebar-toggle-btn d-lg-none" onclick="toggleSidebar()">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="user-avatar" id="sidebarAvatar">A</div>
+      <div>
+        <div class="user-name" id="sidebarName">Admin User</div>
+        <div class="user-role" id="sidebarRole"><span class="badge bg-danger">Admin</span></div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">Utama</div>
+      <a class="nav-item active" onclick="showPage('dashboard')" href="#"><i class="bi bi-speedometer2"></i><span>Dashboard</span></a>
+      <a class="nav-item" onclick="showPage('profil')" href="#"><i class="bi bi-building"></i><span>Profil Perusahaan</span></a>
+
+      <div class="nav-section-label">SDM & Aset</div>
+      <a class="nav-item" onclick="showPage('karyawan')" href="#"><i class="bi bi-people"></i><span>Data Karyawan</span></a>
+      <a class="nav-item" onclick="showPage('apd')" href="#"><i class="bi bi-shield-fill-check"></i><span>Manajemen APD</span></a>
+      <a class="nav-item" onclick="showPage('pelatihan')" href="#"><i class="bi bi-mortarboard"></i><span>Pelatihan K3</span></a>
+
+      <div class="nav-section-label">Keselamatan</div>
+      <a class="nav-item" onclick="showPage('insiden')" href="#"><i class="bi bi-exclamation-triangle"></i><span>Pelaporan Insiden</span></a>
+      <a class="nav-item" onclick="showPage('hira')" href="#"><i class="bi bi-diagram-3"></i><span>HIRA</span></a>
+      <a class="nav-item" onclick="showPage('inspeksi')" href="#"><i class="bi bi-clipboard-check"></i><span>Inspeksi K3</span></a>
+      <a class="nav-item" onclick="showPage('emergency')" href="#"><i class="bi bi-telephone-fill"></i><span>Emergency Response</span></a>
+
+      <div class="nav-section-label">Lingkungan</div>
+      <a class="nav-item" onclick="showPage('limbah')" href="#"><i class="bi bi-recycle"></i><span>Pengelolaan Limbah</span></a>
+      <a class="nav-item" onclick="showPage('monitoring')" href="#"><i class="bi bi-activity"></i><span>Monitoring Lingkungan</span></a>
+
+      <div class="nav-section-label">Manajemen</div>
+      <a class="nav-item" onclick="showPage('dokumen')" href="#"><i class="bi bi-folder2-open"></i><span>Dokumen K3</span></a>
+      <a class="nav-item" onclick="showPage('audit')" href="#"><i class="bi bi-search"></i><span>Audit K3</span></a>
+      <a class="nav-item" onclick="showPage('laporan')" href="#"><i class="bi bi-bar-chart-line"></i><span>Laporan & Analitik</span></a>
+      <a class="nav-item" onclick="showPage('pengguna')" href="#"><i class="bi bi-person-gear"></i><span>Manajemen Pengguna</span></a>
+    </nav>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="topbar-toggle" onclick="toggleSidebar()"><i class="bi bi-list"></i></button>
+      <div class="breadcrumb-wrap">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0" id="breadcrumb">
+            <li class="breadcrumb-item"><a href="#">SiK3U</a></li>
+            <li class="breadcrumb-item active">Dashboard</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap">
+        <i class="bi bi-search"></i>
+        <input type="text" class="topbar-search" placeholder="Cari menu, data...">
+      </div>
+      <button class="topbar-icon-btn" onclick="toggleDark()" title="Ganti Tema">
+        <i class="bi bi-moon-stars" id="darkIcon"></i>
+      </button>
+      <div style="position:relative;">
+        <button class="topbar-icon-btn notif-btn" onclick="toggleNotif()" title="Notifikasi">
+          <i class="bi bi-bell"></i>
+          <span class="notif-badge">5</span>
+        </button>
+        <div class="notif-dropdown d-none" id="notifDropdown">
+          <div class="notif-header">Notifikasi <span class="badge bg-danger ms-1">5 baru</span></div>
+          <div class="notif-item unread">
+            <i class="bi bi-exclamation-triangle-fill text-danger"></i>
+            <div><p>Insiden baru dilaporkan di Divisi Produksi</p><small>5 menit lalu</small></div>
+          </div>
+          <div class="notif-item unread">
+            <i class="bi bi-shield-x-fill text-warning"></i>
+            <div><p>APD Sepatu Safety stok kritis (sisa 3)</p><small>1 jam lalu</small></div>
+          </div>
+          <div class="notif-item unread">
+            <i class="bi bi-calendar-check text-info"></i>
+            <div><p>Jadwal inspeksi besok: Gedung A Lt.2</p><small>2 jam lalu</small></div>
+          </div>
+          <div class="notif-item">
+            <i class="bi bi-mortarboard text-success"></i>
+            <div><p>Pelatihan K3 Dasar selesai — 45 peserta lulus</p><small>Kemarin</small></div>
+          </div>
+          <div class="notif-item">
+            <i class="bi bi-file-earmark-check text-primary"></i>
+            <div><p>SOP Rev.3 menunggu persetujuan Manajer</p><small>2 hari lalu</small></div>
+          </div>
+          <div class="notif-footer"><a href="#">Lihat semua notifikasi →</a></div>
+        </div>
+      </div>
+      <div class="topbar-user" onclick="toggleUserMenu()">
+        <div class="topbar-avatar" id="topbarAvatar">AU</div>
+        <div class="user-info-wrap d-none d-md-block">
+          <div class="topbar-username" id="topbarName">Admin User</div>
+          <div class="topbar-userrole" id="topbarRole">Administrator</div>
+        </div>
+        <i class="bi bi-chevron-down ms-1"></i>
+        <div class="user-menu d-none" id="userMenu">
+          <a href="#"><i class="bi bi-person-circle"></i>Profil Saya</a>
+          <a href="#"><i class="bi bi-gear"></i>Pengaturan</a>
+          <a href="#"><i class="bi bi-key"></i>Ganti Password</a>
+          <a href="#"><i class="bi bi-clock-history"></i>Activity Log</a>
+          <div class="user-menu-divider"></div>
+          <a href="#" onclick="logout()"><i class="bi bi-box-arrow-right text-danger"></i><span class="text-danger">Keluar</span></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- PAGE CONTENT -->
+  <main class="main-content" id="mainContent">
+
+    <!-- ══ DASHBOARD ══ -->
+    <div id="page-dashboard" class="page-section">
+      <div class="page-title">
+        <h2><i class="bi bi-speedometer2 me-2"></i>Dashboard K3</h2>
+        <div class="d-flex gap-2 align-items-center flex-wrap">
+          <select class="form-select form-select-sm" style="width:auto">
+            <option>Tahun 2024</option><option>Tahun 2023</option>
+          </select>
+          <button class="btn btn-sm btn-outline-secondary"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+          <button class="btn btn-sm btn-primary" onclick="showToast('Mengunduh laporan...','info')">
+            <i class="bi bi-download me-1"></i>Export
+          </button>
+        </div>
+      </div>
+
+      <!-- KPI CARDS -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-danger">
+            <div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <div class="stat-value">12</div>
+            <div class="stat-label">Insiden Tahun Ini</div>
+            <div class="stat-change down"><i class="bi bi-arrow-down"></i>25% vs tahun lalu</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-warning">
+            <div class="stat-icon"><i class="bi bi-file-earmark-text-fill"></i></div>
+            <div class="stat-value">47</div>
+            <div class="stat-label">Laporan Insiden</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up"></i>8% vs bulan lalu</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-primary">
+            <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+            <div class="stat-value">1.284</div>
+            <div class="stat-label">Total Karyawan</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up"></i>3% vs bulan lalu</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-3">
+          <div class="stat-card stat-success">
+            <div class="stat-icon"><i class="bi bi-shield-check-fill"></i></div>
+            <div class="stat-value">94.2%</div>
+            <div class="stat-label">Kepatuhan APD</div>
+            <div class="stat-change up"><i class="bi bi-arrow-up"></i>2.1% vs bulan lalu</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 1 -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h5><i class="bi bi-bar-chart-fill me-2" style="color:var(--orange)"></i>Kecelakaan Kerja Bulanan 2024</h5>
+              <div class="d-flex gap-2">
+                <button class="btn btn-xs btn-outline-primary active-chart-btn" onclick="switchChart('bar');event.stopPropagation()">Bar</button>
+                <button class="btn btn-xs btn-outline-primary" onclick="switchChart('line');event.stopPropagation()">Line</button>
+              </div>
+            </div>
+            <canvas id="chartInsiden" height="100"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card-box h-100">
+            <div class="card-box-header">
+              <h5><i class="bi bi-pie-chart-fill me-2 text-warning"></i>Kategori Insiden</h5>
+            </div>
+            <canvas id="chartKategori" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- CHARTS ROW 2 + RECENT TABLE -->
+      <div class="row g-3 mb-4">
+        <div class="col-lg-5">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h5><i class="bi bi-activity me-2 text-success"></i>Progress Inspeksi 2024</h5>
+            </div>
+            <canvas id="chartInspeksi" height="140"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h5><i class="bi bi-clock-history me-2 text-danger"></i>Insiden Terbaru</h5>
+              <a href="#" onclick="showPage('insiden');return false;" class="btn btn-xs btn-outline-danger">Lihat Semua</a>
+            </div>
+            <div class="table-responsive">
+              <table class="table table-hover table-sm mb-0">
+                <thead>
+                  <tr>
+                    <th style="font-size:0.7rem;color:var(--text-muted);background:var(--bg);border-color:var(--border);padding:6px 8px;">Tanggal</th>
+                    <th style="font-size:0.7rem;color:var(--text-muted);background:var(--bg);border-color:var(--border);padding:6px 8px;">Lokasi</th>
+                    <th style="font-size:0.7rem;color:var(--text-muted);background:var(--bg);border-color:var(--border);padding:6px 8px;">Jenis</th>
+                    <th style="font-size:0.7rem;color:var(--text-muted);background:var(--bg);border-color:var(--border);padding:6px 8px;">Risiko</th>
+                    <th style="font-size:0.7rem;color:var(--text-muted);background:var(--bg);border-color:var(--border);padding:6px 8px;">Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>15 Nov</td><td>Produksi A</td><td>Terjatuh</td><td><span class="badge bg-warning text-dark">Sedang</span></td><td><span class="badge bg-success">Selesai</span></td></tr>
+                  <tr><td>12 Nov</td><td>Gudang B</td><td>Terbentur</td><td><span class="badge bg-danger">Tinggi</span></td><td><span class="badge bg-warning text-dark">Proses</span></td></tr>
+                  <tr><td>08 Nov</td><td>Kantor</td><td>Ergonomi</td><td><span class="badge bg-info">Rendah</span></td><td><span class="badge bg-success">Selesai</span></td></tr>
+                  <tr><td>05 Nov</td><td>Lapangan</td><td>Kepanasan</td><td><span class="badge bg-warning text-dark">Sedang</span></td><td><span class="badge bg-primary">Review</span></td></tr>
+                  <tr><td>01 Nov</td><td>Workshop</td><td>Kimia</td><td><span class="badge bg-danger">Kritis</span></td><td><span class="badge bg-success">Selesai</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METRICS ROW -->
+      <div class="row g-3 mb-4">
+        <div class="col-md-3">
+          <div class="card-box text-center">
+            <div style="font-size:2.5rem;font-family:'Poppins',sans-serif;font-weight:800;color:#198754;">182</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">HARI TANPA KECELAKAAN</div>
+            <div class="mt-2"><i class="bi bi-trophy-fill text-warning"></i></div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card-box text-center">
+            <div style="font-size:2.5rem;font-family:'Poppins',sans-serif;font-weight:800;color:var(--orange);">87.5%</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">SKOR AUDIT TERAKHIR</div>
+            <div class="mt-2"><i class="bi bi-clipboard-data-fill" style="color:var(--orange)"></i></div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card-box text-center">
+            <div style="font-size:2.5rem;font-family:'Poppins',sans-serif;font-weight:800;color:#0D2B4E;">847</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">KARYAWAN TERLATIH</div>
+            <div class="mt-2"><i class="bi bi-mortarboard-fill" style="color:#0D2B4E"></i></div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card-box text-center">
+            <div style="font-size:2.5rem;font-family:'Poppins',sans-serif;font-weight:800;color:#dc3545;">8</div>
+            <div style="font-size:0.8rem;color:var(--text-muted);font-weight:600;">APD HAMPIR KADALUARSA</div>
+            <div class="mt-2"><i class="bi bi-shield-exclamation text-danger"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS -->
+      <div class="row g-3">
+        <div class="col-12">
+          <h6 style="font-size:0.72rem;font-weight:700;letter-spacing:1px;color:var(--text-muted);">AKSI CEPAT</h6>
+        </div>
+        <div class="col-6 col-md-3">
+          <button class="quick-action-btn" onclick="showPage('insiden')">
+            <i class="bi bi-plus-circle-fill"></i><span>Lapor Insiden</span>
+          </button>
+        </div>
+        <div class="col-6 col-md-3">
+          <button class="quick-action-btn" onclick="showPage('inspeksi')">
+            <i class="bi bi-clipboard-check-fill"></i><span>Buat Inspeksi</span>
+          </button>
+        </div>
+        <div class="col-6 col-md-3">
+          <button class="quick-action-btn" onclick="showPage('hira')">
+            <i class="bi bi-diagram-3-fill"></i><span>Tambah HIRA</span>
+          </button>
+        </div>
+        <div class="col-6 col-md-3">
+          <button class="quick-action-btn" onclick="showPage('dokumen')">
+            <i class="bi bi-file-earmark-plus-fill"></i><span>Upload Dokumen</span>
+          </button>
+        </div>
+      </div>
+    </div><!-- /dashboard -->
+
+    <!-- ══ PROFIL PERUSAHAAN ══ -->
+    <div id="page-profil" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-building me-2"></i>Profil Perusahaan</h2>
+        <button class="btn btn-sm btn-outline-primary" onclick="showToast('Edit profil dibuka','info')"><i class="bi bi-pencil me-1"></i>Edit Profil</button>
+      </div>
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="card-box text-center">
+            <!-- Company logo placeholder with SVG -->
+            <div class="company-logo-wrap">
+              <i class="bi bi-building-fill-gear"></i>
+            </div>
+            <h4 class="mt-3" style="font-family:'Poppins',sans-serif;font-weight:700;font-size:1rem;">PT. Maju Bersama Indonesia</h4>
+            <p class="text-muted" style="font-size:0.82rem;">Perusahaan Manufaktur &amp; Industri</p>
+            <div class="row g-2 mt-3">
+              <div class="col-6"><div class="stat-mini"><div class="stat-mini-val">1.284</div><div class="stat-mini-lbl">Karyawan</div></div></div>
+              <div class="col-6"><div class="stat-mini"><div class="stat-mini-val">2001</div><div class="stat-mini-lbl">Berdiri</div></div></div>
+              <div class="col-6"><div class="stat-mini"><div class="stat-mini-val">ISO 45001</div><div class="stat-mini-lbl">Sertifikasi</div></div></div>
+              <div class="col-6"><div class="stat-mini"><div class="stat-mini-val" style="color:#198754;">A</div><div class="stat-mini-lbl">Nilai K3</div></div></div>
+            </div>
+            <div class="mt-3 d-flex gap-2 justify-content-center flex-wrap">
+              <span class="badge" style="background:rgba(240,120,0,0.12);color:var(--orange);font-size:0.72rem;padding:5px 10px;">📍 Bekasi, Jawa Barat</span>
+              <span class="badge" style="background:rgba(13,43,78,0.08);color:var(--navy);font-size:0.72rem;padding:5px 10px;">🏭 Manufaktur</span>
+            </div>
+          </div>
+
+          <!-- Kontak -->
+          <div class="card-box mt-3">
+            <h5 class="mb-3" style="font-size:0.88rem;font-weight:700;"><i class="bi bi-telephone-fill me-2" style="color:var(--orange)"></i>Kontak</h5>
+            <div style="display:flex;flex-direction:column;gap:8px;font-size:0.82rem;">
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-telephone text-muted"></i><span>(021) 8888-9999</span></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-envelope text-muted"></i><span>info@majubersama.co.id</span></div>
+              <div class="d-flex gap-2 align-items-center"><i class="bi bi-globe text-muted"></i><span>www.majubersama.co.id</span></div>
+              <div class="d-flex gap-2 align-items-start"><i class="bi bi-geo-alt text-muted mt-1"></i><span>Jl. Industri Raya No.45, Cikarang, Bekasi 17530</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-8">
+          <div class="card-box mb-3">
+            <h5 class="mb-3" style="font-size:0.9rem;font-weight:700;"><i class="bi bi-info-circle-fill text-primary me-2"></i>Tentang Perusahaan</h5>
+            <p style="font-size:0.84rem;color:var(--text-muted);line-height:1.7;">PT. Maju Bersama Indonesia adalah perusahaan manufaktur terkemuka yang bergerak di bidang produksi komponen otomotif dan elektronik. Berdiri sejak tahun 2001, perusahaan kami berkomitmen untuk selalu mengutamakan keselamatan dan kesehatan kerja seluruh karyawan. Dengan sertifikasi ISO 45001:2018 dan penghargaan SMK3 Bendera Emas, kami terus berinovasi dalam menciptakan lingkungan kerja yang aman dan produktif.</p>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <div class="card-box h-100">
+                <h5 class="mb-3" style="font-size:0.9rem;font-weight:700;"><i class="bi bi-eye-fill text-warning me-2"></i>Visi</h5>
+                <p style="font-size:0.83rem;color:var(--text-muted);line-height:1.6;">"Menjadi perusahaan manufaktur kelas dunia dengan <strong>zero accident</strong> dan budaya K3 yang kuat, berkelanjutan, dan menjadi benchmark industri."</p>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <div class="card-box h-100">
+                <h5 class="mb-3" style="font-size:0.9rem;font-weight:700;"><i class="bi bi-bullseye text-danger me-2"></i>Misi</h5>
+                <ul style="font-size:0.82rem;color:var(--text-muted);line-height:1.8;padding-left:1.2rem;margin:0;">
+                  <li>Menerapkan Sistem Manajemen K3 (SMK3)</li>
+                  <li>Memberdayakan karyawan secara aktif</li>
+                  <li>Meminimalkan risiko kecelakaan &amp; PAK</li>
+                  <li>Memenuhi regulasi K3 yang berlaku</li>
+                  <li>Perbaikan berkelanjutan (continuous improvement)</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sertifikasi -->
+          <div class="card-box">
+            <h5 class="mb-4" style="font-size:0.9rem;font-weight:700;"><i class="bi bi-award-fill text-warning me-2"></i>Sertifikasi Perusahaan</h5>
+            <div class="row g-3">
+              <div class="col-md-3 col-6" style="--i:0">
+                <div class="cert-card">
+                  <i class="bi bi-patch-check-fill text-primary" style="font-size:2rem;"></i>
+                  <div class="cert-name">ISO 45001:2018</div>
+                  <div class="cert-sub">SMK3 Internasional</div>
+                  <div class="cert-exp">Valid: Des 2026</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6" style="--i:1">
+                <div class="cert-card">
+                  <i class="bi bi-patch-check-fill text-success" style="font-size:2rem;"></i>
+                  <div class="cert-name">ISO 14001:2015</div>
+                  <div class="cert-sub">Manajemen Lingkungan</div>
+                  <div class="cert-exp">Valid: Agt 2025</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6" style="--i:2">
+                <div class="cert-card">
+                  <i class="bi bi-patch-check-fill text-warning" style="font-size:2rem;"></i>
+                  <div class="cert-name">SMK3 PP50/2012</div>
+                  <div class="cert-sub">Bendera Emas</div>
+                  <div class="cert-exp">Valid: Mar 2025</div>
+                </div>
+              </div>
+              <div class="col-md-3 col-6" style="--i:3">
+                <div class="cert-card">
+                  <i class="bi bi-patch-check-fill text-danger" style="font-size:2rem;"></i>
+                  <div class="cert-name">OHSAS 18001</div>
+                  <div class="cert-sub">K3 Occupational</div>
+                  <div class="cert-exp">Diperbarui 2024</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /profil -->
+
+    <!-- ══ DATA KARYAWAN ══ -->
+    <div id="page-karyawan" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-people me-2"></i>Data Karyawan</h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalKaryawan')">
+          <i class="bi bi-plus-lg me-1"></i>Tambah Karyawan
+        </button>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-people-fill"></i></div><div class="stat-value">1.284</div><div class="stat-label">Total Karyawan</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-person-check-fill"></i></div><div class="stat-value">1.231</div><div class="stat-label">Aktif</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-person-x-fill"></i></div><div class="stat-value">28</div><div class="stat-label">Cuti / Tidak Aktif</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-danger"><div class="stat-icon"><i class="bi bi-mortarboard-fill"></i></div><div class="stat-value">347</div><div class="stat-label">Belum Pelatihan</div></div></div>
+      </div>
+
+      <div class="card-box">
+        <div class="table-toolbar mb-3">
+          <div class="d-flex gap-2 flex-wrap">
+            <input type="text" class="form-control form-control-sm" placeholder="🔍 Cari nama / NIK..." style="max-width:240px" oninput="filterTable(this,'tblKaryawan')">
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Divisi</option><option>Produksi</option><option>Gudang</option><option>K3</option><option>Kantor</option><option>Maintenance</option>
+            </select>
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Status</option><option>Aktif</option><option>Cuti</option><option>Tidak Aktif</option>
+            </select>
+          </div>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle" id="tblKaryawan">
+            <thead class="table-header">
+              <tr><th>NIK</th><th>Nama Karyawan</th><th>Divisi</th><th>Jabatan</th><th>Pelatihan K3</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code style="font-size:0.78rem;color:var(--navy);">E001</code></td>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-primary">BW</div>Budi Wijaya</div></td>
+                <td>Produksi</td><td>Operator Mesin</td>
+                <td><span class="badge bg-success">Lengkap</span></td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" title="Edit" onclick="showToast('Edit karyawan','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-info" title="Riwayat" onclick="showToast('Riwayat pelatihan','info')"><i class="bi bi-clock-history"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" title="Hapus" onclick="showToast('Hapus data?','warning')"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;color:var(--navy);">E002</code></td>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-warning">SR</div>Siti Rahayu</div></td>
+                <td>K3</td><td>HSE Officer</td>
+                <td><span class="badge bg-success">Lengkap</span></td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit karyawan','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Riwayat pelatihan','info')"><i class="bi bi-clock-history"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Hapus data?','warning')"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;color:var(--navy);">E003</code></td>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-success">AH</div>Ahmad Hidayat</div></td>
+                <td>Gudang</td><td>Staff Gudang</td>
+                <td><span class="badge bg-warning text-dark">Sebagian</span></td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit karyawan','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Riwayat pelatihan','info')"><i class="bi bi-clock-history"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Hapus data?','warning')"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;color:var(--navy);">E004</code></td>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-danger">DM</div>Diana Marlina</div></td>
+                <td>Kantor</td><td>Admin K3</td>
+                <td><span class="badge bg-success">Lengkap</span></td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit karyawan','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Riwayat pelatihan','info')"><i class="bi bi-clock-history"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Hapus data?','warning')"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;color:var(--navy);">E005</code></td>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-info">RS</div>Rudi Santoso</div></td>
+                <td>Produksi</td><td>Supervisor</td>
+                <td><span class="badge bg-danger">Belum</span></td>
+                <td><span class="badge bg-warning text-dark">Cuti</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit karyawan','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Riwayat pelatihan','info')"><i class="bi bi-clock-history"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Hapus data?','warning')"><i class="bi bi-trash"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <div class="text-muted" style="font-size:0.78rem;">Menampilkan 1–5 dari <strong>1.284</strong> karyawan</div>
+          <nav><ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item"><a class="page-link" href="#">…</a></li>
+            <li class="page-item"><a class="page-link" href="#">257</a></li>
+            <li class="page-item"><a class="page-link" href="#">›</a></li>
+          </ul></nav>
+        </div>
+      </div>
+    </div><!-- /karyawan -->
+
+    <!-- ══ MANAJEMEN APD ══ -->
+    <div id="page-apd" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-shield-fill-check me-2"></i>Manajemen APD</h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalAPD')"><i class="bi bi-plus-lg me-1"></i>Tambah APD</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-boxes"></i></div><div class="stat-value">24</div><div class="stat-label">Jenis APD</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div><div class="stat-value">1.847</div><div class="stat-label">Stok Tersedia</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-arrow-left-right"></i></div><div class="stat-value">342</div><div class="stat-label">Distribusi Bulan Ini</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-danger"><div class="stat-icon"><i class="bi bi-calendar-x-fill"></i></div><div class="stat-value">8</div><div class="stat-label">APD Hampir Kadaluarsa</div></div></div>
+      </div>
+      <div class="card-box">
+        <div class="table-toolbar mb-3">
+          <input type="text" class="form-control form-control-sm" placeholder="🔍 Cari APD..." style="max-width:260px" oninput="filterTable(this,'tblAPD')">
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Kategori</option><option>Kepala</option><option>Mata</option><option>Tangan</option><option>Kaki</option><option>Pernapasan</option>
+            </select>
+            <button class="btn btn-sm btn-outline-success"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle" id="tblAPD">
+            <thead class="table-header">
+              <tr><th>Nama APD</th><th>Kategori</th><th>Stok</th><th>Terdistribusi</th><th>Masa Berlaku</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="bi bi-shield-fill me-2 text-primary"></i>Helm Keselamatan</td>
+                <td><span class="badge bg-light text-dark border">Pelindung Kepala</span></td>
+                <td><span class="fw-bold text-success">142</span></td><td>98</td><td>2025-06-30</td>
+                <td><span class="badge bg-success">Normal</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit APD','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Distribusi APD','info')"><i class="bi bi-arrow-left-right"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-eye-fill me-2 text-warning"></i>Kacamata Safety</td>
+                <td><span class="badge bg-light text-dark border">Pelindung Mata</span></td>
+                <td><span class="fw-bold text-warning">12</span></td><td>88</td><td>2024-12-31</td>
+                <td><span class="badge bg-warning text-dark">Hampir Habis</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit APD','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Distribusi APD','info')"><i class="bi bi-arrow-left-right"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-hand-index-fill me-2 text-danger"></i>Sarung Tangan Nitrile</td>
+                <td><span class="badge bg-light text-dark border">Pelindung Tangan</span></td>
+                <td><span class="fw-bold text-success">356</span></td><td>210</td><td>2025-03-15</td>
+                <td><span class="badge bg-success">Normal</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit APD','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Distribusi APD','info')"><i class="bi bi-arrow-left-right"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-person-fill me-2 text-success"></i>Sepatu Safety Steel Toe</td>
+                <td><span class="badge bg-light text-dark border">Pelindung Kaki</span></td>
+                <td><span class="fw-bold text-danger">3</span></td><td>127</td><td>2024-11-01</td>
+                <td><span class="badge bg-danger">Kritis</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit APD','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Distribusi APD','info')"><i class="bi bi-arrow-left-right"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-mask me-2 text-info"></i>Masker N95 / FFP2</td>
+                <td><span class="badge bg-light text-dark border">Pelindung Pernapasan</span></td>
+                <td><span class="fw-bold text-success">520</span></td><td>430</td><td>2025-08-20</td>
+                <td><span class="badge bg-success">Normal</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit APD','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Distribusi APD','info')"><i class="bi bi-arrow-left-right"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-person-standing me-2 text-secondary"></i>Full Body Harness</td>
+                <td><span class="badge bg-light text-dark border">Pelindung Jatuh</span></td>
+                <td><span class="fw-bold text-success">24</span></td><td>18</td><td>2025-07-10</td>
+                <td><span class="badge bg-success">Normal</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit APD','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Distribusi APD','info')"><i class="bi bi-arrow-left-right"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /apd -->
+
+    <!-- ══ PELATIHAN K3 ══ -->
+    <div id="page-pelatihan" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-mortarboard me-2"></i>Pelatihan K3</h2>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Jadwal pelatihan baru','info')"><i class="bi bi-plus-lg me-1"></i>Jadwalkan Pelatihan</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div><div class="stat-value">8</div><div class="stat-label">Pelatihan Tahun Ini</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-person-check-fill"></i></div><div class="stat-value">847</div><div class="stat-label">Peserta Terlatih</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-award-fill"></i></div><div class="stat-value">92%</div><div class="stat-label">Tingkat Kelulusan</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-danger"><div class="stat-icon"><i class="bi bi-clock-fill"></i></div><div class="stat-value">2</div><div class="stat-label">Pelatihan Mendatang</div></div></div>
+      </div>
+      <div class="card-box">
+        <h5 class="mb-3" style="font-size:0.9rem;font-weight:700;"><i class="bi bi-list-ul me-2" style="color:var(--orange)"></i>Daftar Pelatihan 2024</h5>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-header">
+              <tr><th>Nama Pelatihan</th><th>Tanggal</th><th>Instruktur</th><th>Peserta</th><th>Durasi</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>K3 Dasar (Basic Safety)</strong></td><td>10 Okt 2024</td><td>Siti Rahayu</td><td>45 orang</td><td>8 jam</td>
+                <td><span class="badge bg-success">Selesai</span></td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh sertifikat','success')"><i class="bi bi-award me-1"></i>Sertifikat</button></td>
+              </tr>
+              <tr>
+                <td><strong>Penanganan Bahan Kimia B3</strong></td><td>25 Okt 2024</td><td>Ext. Trainer</td><td>30 orang</td><td>16 jam</td>
+                <td><span class="badge bg-success">Selesai</span></td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh sertifikat','success')"><i class="bi bi-award me-1"></i>Sertifikat</button></td>
+              </tr>
+              <tr>
+                <td><strong>Tanggap Darurat Kebakaran</strong></td><td>20 Nov 2024</td><td>Dinas PMK</td><td>60 orang</td><td>4 jam</td>
+                <td><span class="badge bg-info">Terjadwal</span></td>
+                <td><button class="btn btn-xs btn-outline-secondary" disabled>Belum Selesai</button></td>
+              </tr>
+              <tr>
+                <td><strong>First Aid &amp; P3K</strong></td><td>05 Des 2024</td><td>PMI Bekasi</td><td>40 orang</td><td>8 jam</td>
+                <td><span class="badge bg-info">Terjadwal</span></td>
+                <td><button class="btn btn-xs btn-outline-secondary" disabled>Belum Selesai</button></td>
+              </tr>
+              <tr>
+                <td><strong>Keselamatan Bekerja di Ketinggian</strong></td><td>15 Sep 2024</td><td>Ext. Trainer</td><td>22 orang</td><td>16 jam</td>
+                <td><span class="badge bg-success">Selesai</span></td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh sertifikat','success')"><i class="bi bi-award me-1"></i>Sertifikat</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /pelatihan -->
+
+    <!-- ══ PELAPORAN INSIDEN ══ -->
+    <div id="page-insiden" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-exclamation-triangle me-2"></i>Pelaporan Insiden</h2>
+        <button class="btn btn-danger btn-sm" onclick="openModal('modalInsiden')">
+          <i class="bi bi-plus-lg me-1"></i>Lapor Insiden
+        </button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat-card stat-danger"><div class="stat-icon"><i class="bi bi-exclamation-triangle-fill"></i></div><div class="stat-value">3</div><div class="stat-label">Insiden Bulan Ini</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-hourglass-split"></i></div><div class="stat-value">5</div><div class="stat-label">Dalam Penanganan</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-check-circle-fill"></i></div><div class="stat-value">39</div><div class="stat-label">Selesai Ditangani</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-calendar-check-fill"></i></div><div class="stat-value">182</div><div class="stat-label">Hari Tanpa Kecelakaan</div></div></div>
+      </div>
+      <div class="card-box">
+        <div class="table-toolbar mb-3">
+          <div class="d-flex gap-2 flex-wrap">
+            <input type="text" class="form-control form-control-sm" placeholder="🔍 Cari insiden..." style="max-width:220px">
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Kategori</option><option>Fisik</option><option>Kimia</option><option>Ergonomi</option><option>Kebakaran</option>
+            </select>
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Tingkat</option><option>Kritis</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option>
+            </select>
+          </div>
+          <button class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-header">
+              <tr><th>No. Laporan</th><th>Tanggal</th><th>Pelapor</th><th>Lokasi</th><th>Jenis Insiden</th><th>Tingkat</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code style="font-size:0.78rem;">INC-2024-047</code></td>
+                <td>15 Nov 2024</td><td>Budi Wijaya</td><td>Produksi A</td><td>Terjatuh dari ketinggian</td>
+                <td><span class="badge bg-warning text-dark">Sedang</span></td>
+                <td><span class="badge bg-success">Selesai</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Detail insiden','info')"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit laporan','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;">INC-2024-046</code></td>
+                <td>12 Nov 2024</td><td>Ahmad H.</td><td>Gudang B</td><td>Terbentur benda keras</td>
+                <td><span class="badge bg-danger">Tinggi</span></td>
+                <td><span class="badge bg-warning text-dark">Proses</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Detail insiden','info')"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit laporan','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;">INC-2024-045</code></td>
+                <td>08 Nov 2024</td><td>Diana M.</td><td>Kantor</td><td>Gangguan ergonomi</td>
+                <td><span class="badge bg-info">Rendah</span></td>
+                <td><span class="badge bg-success">Selesai</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Detail insiden','info')"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit laporan','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><code style="font-size:0.78rem;">INC-2024-044</code></td>
+                <td>01 Nov 2024</td><td>Rudi S.</td><td>Workshop</td><td>Tumpahan bahan kimia</td>
+                <td><span class="badge bg-danger">Kritis</span></td>
+                <td><span class="badge bg-success">Selesai</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-info" onclick="showToast('Detail insiden','info')"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit laporan','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="table-footer">
+          <div class="text-muted" style="font-size:0.78rem;">Menampilkan 1–4 dari <strong>47</strong> laporan</div>
+          <nav><ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#">‹</a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">›</a></li>
+          </ul></nav>
+        </div>
+      </div>
+    </div><!-- /insiden -->
+
+    <!-- ══ HIRA ══ -->
+    <div id="page-hira" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-diagram-3 me-2"></i>HIRA — Hazard Identification &amp; Risk Assessment</h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalHIRA')"><i class="bi bi-plus-lg me-1"></i>Tambah HIRA</button>
+      </div>
+
+      <!-- RISK MATRIX -->
+      <div class="card-box mb-4">
+        <div class="card-box-header">
+          <h5><i class="bi bi-grid-fill me-2 text-primary"></i>Matriks Risiko Interaktif</h5>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Klik sel untuk detail</span>
+        </div>
+        <div class="risk-matrix-wrap">
+          <div class="risk-matrix">
+            <div class="matrix-label-top">← KEPARAHAN (SEVERITY) →</div>
+            <div class="matrix-grid">
+              <div class="matrix-y-label">↑ KEMUNGKINAN (LIKELIHOOD) ↑</div>
+              <div style="flex:1">
+                <table class="matrix-table">
+                  <thead>
+                    <tr>
+                      <th style="min-width:120px"></th>
+                      <th>Tidak Signifikan (1)</th>
+                      <th>Kecil (2)</th>
+                      <th>Sedang (3)</th>
+                      <th>Besar (4)</th>
+                      <th>Bencana (5)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><th>Hampir Pasti (5)</th><td class="r-medium" onclick="showToast('Risiko Sedang: 5','warning')">5</td><td class="r-high" onclick="showToast('Risiko Tinggi: 10','danger')">10</td><td class="r-high" onclick="showToast('Risiko Tinggi: 15','danger')">15</td><td class="r-extreme" onclick="showToast('Risiko EKSTREM: 20','danger')">20</td><td class="r-extreme" onclick="showToast('Risiko EKSTREM: 25','danger')">25</td></tr>
+                    <tr><th>Mungkin (4)</th><td class="r-low" onclick="showToast('Risiko Rendah: 4','success')">4</td><td class="r-medium" onclick="showToast('Risiko Sedang: 8','warning')">8</td><td class="r-high" onclick="showToast('Risiko Tinggi: 12','danger')">12</td><td class="r-high" onclick="showToast('Risiko Tinggi: 16','danger')">16</td><td class="r-extreme" onclick="showToast('Risiko EKSTREM: 20','danger')">20</td></tr>
+                    <tr><th>Kadang-kadang (3)</th><td class="r-low">3</td><td class="r-medium">6</td><td class="r-medium">9</td><td class="r-high">12</td><td class="r-high">15</td></tr>
+                    <tr><th>Jarang (2)</th><td class="r-low">2</td><td class="r-low">4</td><td class="r-medium">6</td><td class="r-medium">8</td><td class="r-high">10</td></tr>
+                    <tr><th>Sangat Jarang (1)</th><td class="r-low">1</td><td class="r-low">2</td><td class="r-low">3</td><td class="r-low">4</td><td class="r-medium">5</td></tr>
+                  </tbody>
+                </table>
+                <div class="matrix-legend mt-2 flex-row flex-wrap" style="display:flex;gap:8px;">
+                  <span class="r-low">🟢 Rendah (1–4)</span>
+                  <span class="r-medium">🟡 Sedang (5–9)</span>
+                  <span class="r-high">🔴 Tinggi (10–16)</span>
+                  <span class="r-extreme">⚫ Ekstrem (17–25)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="table-toolbar mb-3">
+          <input type="text" class="form-control form-control-sm" placeholder="🔍 Cari bahaya / lokasi..." style="max-width:260px">
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Level</option><option>Ekstrem</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option>
+            </select>
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-file-earmark-pdf me-1"></i>Export</button>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-header">
+              <tr><th>Lokasi</th><th>Identifikasi Bahaya</th><th>Potensi Akibat</th><th>K</th><th>S</th><th>Skor</th><th>Rekomendasi</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Workshop</td>
+                <td>Percikan bunga api mesin las</td>
+                <td>Luka bakar, kebakaran</td>
+                <td>3</td><td>4</td>
+                <td><span class="badge bg-danger">12 Tinggi</span></td>
+                <td style="font-size:0.78rem;max-width:180px;">APD las lengkap, fire blanket, hot work permit</td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit HIRA','info')"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td>Gudang Kimia</td>
+                <td>Tumpahan bahan kimia B3</td>
+                <td>Keracunan, iritasi kulit</td>
+                <td>2</td><td>5</td>
+                <td><span class="badge bg-danger">10 Tinggi</span></td>
+                <td style="font-size:0.78rem;max-width:180px;">SOP penanganan B3, eye washer station, MSDS</td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit HIRA','info')"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td>Area Produksi</td>
+                <td>Kebisingan mesin industri &gt;85 dB</td>
+                <td>Gangguan pendengaran (NIHL)</td>
+                <td>4</td><td>2</td>
+                <td><span class="badge bg-warning text-dark">8 Sedang</span></td>
+                <td style="font-size:0.78rem;max-width:180px;">Ear plug/muff wajib, rotasi kerja, audiometri rutin</td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit HIRA','info')"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td>Atap Gedung</td>
+                <td>Bekerja di ketinggian &gt;3m</td>
+                <td>Jatuh, cedera serius / kematian</td>
+                <td>2</td><td>5</td>
+                <td><span class="badge bg-danger">10 Tinggi</span></td>
+                <td style="font-size:0.78rem;max-width:180px;">Full body harness, working at height permit, lifeline</td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit HIRA','info')"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+              <tr>
+                <td>Gudang</td>
+                <td>Forklift beroperasi area pejalan kaki</td>
+                <td>Tertabrak, patah tulang</td>
+                <td>3</td><td>4</td>
+                <td><span class="badge bg-danger">12 Tinggi</span></td>
+                <td style="font-size:0.78rem;max-width:180px;">Jalur khusus forklift, zona pejalan kaki terpisah, alarm</td>
+                <td><button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit HIRA','info')"><i class="bi bi-pencil"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /hira -->
+
+    <!-- ══ INSPEKSI K3 ══ -->
+    <div id="page-inspeksi" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-clipboard-check me-2"></i>Inspeksi K3</h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalInspeksi')"><i class="bi bi-plus-lg me-1"></i>Buat Inspeksi</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-lg-8">
+          <div class="card-box h-100">
+            <div class="card-box-header">
+              <h5><i class="bi bi-calendar3 me-2 text-primary"></i>Jadwal Inspeksi Bulan November 2024</h5>
+            </div>
+            <div class="inspeksi-list">
+              <div class="inspeksi-item status-done">
+                <div class="inspeksi-date">5 Nov</div>
+                <div class="inspeksi-info">
+                  <div class="inspeksi-title">Inspeksi Gedung A — Area Produksi</div>
+                  <div class="inspeksi-meta">Petugas: Siti Rahayu &bull; 45 item checklist &bull; Skor: 92%</div>
+                </div>
+                <span class="badge bg-success">Selesai</span>
+              </div>
+              <div class="inspeksi-item status-process">
+                <div class="inspeksi-date">12 Nov</div>
+                <div class="inspeksi-info">
+                  <div class="inspeksi-title">Inspeksi Gudang Bahan Kimia B3</div>
+                  <div class="inspeksi-meta">Petugas: Ahmad H. &bull; 32 item checklist &bull; Progress: 65%</div>
+                </div>
+                <span class="badge bg-warning text-dark">Proses</span>
+              </div>
+              <div class="inspeksi-item status-upcoming">
+                <div class="inspeksi-date">20 Nov</div>
+                <div class="inspeksi-info">
+                  <div class="inspeksi-title">Inspeksi APAR &amp; Hydrant Seluruh Gedung</div>
+                  <div class="inspeksi-meta">Petugas: Rudi S. &bull; 28 item checklist</div>
+                </div>
+                <span class="badge bg-info">Terjadwal</span>
+              </div>
+              <div class="inspeksi-item status-upcoming">
+                <div class="inspeksi-date">28 Nov</div>
+                <div class="inspeksi-info">
+                  <div class="inspeksi-title">Inspeksi Alat Berat &amp; Forklift</div>
+                  <div class="inspeksi-meta">Petugas: Budi W. &bull; 51 item checklist</div>
+                </div>
+                <span class="badge bg-info">Terjadwal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card-box mb-3">
+            <h6 style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:1rem;">PROGRESS INSPEKSI</h6>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1"><span style="font-size:0.8rem;">Gedung A</span><span style="font-size:0.8rem;font-weight:700;color:#198754;">100%</span></div>
+              <div class="progress" style="height:8px"><div class="progress-bar bg-success" style="width:100%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1"><span style="font-size:0.8rem;">Gudang Kimia</span><span style="font-size:0.8rem;font-weight:700;color:#fd7e14;">65%</span></div>
+              <div class="progress" style="height:8px"><div class="progress-bar bg-warning" style="width:65%"></div></div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1"><span style="font-size:0.8rem;">APAR &amp; Hydrant</span><span style="font-size:0.8rem;font-weight:700;color:var(--text-muted);">0%</span></div>
+              <div class="progress" style="height:8px"><div class="progress-bar bg-secondary" style="width:0%"></div></div>
+            </div>
+          </div>
+          <div class="card-box">
+            <h6 style="font-size:0.8rem;font-weight:700;color:var(--text-muted);margin-bottom:1rem;">TEMUAN INSPEKSI</h6>
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded" style="background:rgba(25,135,84,0.08)">
+              <span style="font-size:0.82rem;"><i class="bi bi-check-circle-fill text-success me-2"></i>Sesuai</span><span class="badge bg-success">187</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded" style="background:rgba(255,193,7,0.08)">
+              <span style="font-size:0.82rem;"><i class="bi bi-exclamation-circle-fill text-warning me-2"></i>Minor</span><span class="badge bg-warning text-dark">23</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded" style="background:rgba(220,53,69,0.08)">
+              <span style="font-size:0.82rem;"><i class="bi bi-x-circle-fill text-danger me-2"></i>Mayor</span><span class="badge bg-danger">8</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center p-2 rounded" style="background:rgba(0,0,0,0.05)">
+              <span style="font-size:0.82rem;"><i class="bi bi-slash-circle-fill text-dark me-2"></i>Critical</span><span class="badge bg-dark">2</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /inspeksi -->
+
+    <!-- ══ EMERGENCY RESPONSE ══ -->
+    <div id="page-emergency" class="page-section d-none">
+      <div class="page-title"><h2><i class="bi bi-telephone-fill me-2 text-danger"></i>Emergency Response</h2></div>
+
+      <div class="alert alert-danger d-flex align-items-center mb-4 rounded-3" role="alert">
+        <i class="bi bi-exclamation-octagon-fill me-3" style="font-size:1.5rem;flex-shrink:0;"></i>
+        <div><strong>SIAGA DARURAT:</strong> Untuk kondisi darurat segera hubungi pusat komando di <strong>Ext. 911</strong> atau <strong>0800-K3-AMAN</strong>. Tetap tenang dan ikuti prosedur evakuasi.</div>
+      </div>
+
+      <div class="row g-3 mb-4">
+        <div class="col-md-4">
+          <div class="emergency-card red h-100">
+            <div class="emergency-icon"><i class="bi bi-telephone-fill"></i></div>
+            <h5>Nomor Darurat</h5>
+            <div class="emergency-numbers">
+              <div><span>Pemadam Kebakaran:</span><strong>113</strong></div>
+              <div><span>Ambulans / SPGDT:</span><strong>118 / 119</strong></div>
+              <div><span>Polisi:</span><strong>110</strong></div>
+              <div><span>PLN Darurat:</span><strong>123</strong></div>
+              <div><span>Internal K3:</span><strong>Ext. 911</strong></div>
+              <div><span>HSE Manager:</span><strong>0812-3456-7890</strong></div>
+              <div><span>Klinik Perusahaan:</span><strong>Ext. 119</strong></div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="emergency-card orange h-100">
+            <div class="emergency-icon"><i class="bi bi-people-fill"></i></div>
+            <h5>Tim Tanggap Darurat</h5>
+            <div class="emergency-team">
+              <div class="team-item">
+                <div class="team-avatar">SR</div>
+                <div><div class="team-name">Siti Rahayu</div><div class="team-role">Koordinator TGD • Ext. 201</div></div>
+              </div>
+              <div class="team-item">
+                <div class="team-avatar">BW</div>
+                <div><div class="team-name">Budi Wijaya</div><div class="team-role">Anggota P3K • Ext. 202</div></div>
+              </div>
+              <div class="team-item">
+                <div class="team-avatar">AH</div>
+                <div><div class="team-name">Ahmad Hidayat</div><div class="team-role">Pemadam Kebakaran • Ext. 203</div></div>
+              </div>
+              <div class="team-item">
+                <div class="team-avatar">DM</div>
+                <div><div class="team-name">Diana Marlina</div><div class="team-role">Komunikasi Darurat • Ext. 204</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="emergency-card blue h-100">
+            <div class="emergency-icon"><i class="bi bi-geo-alt-fill"></i></div>
+            <h5>Titik Kumpul (Muster Point)</h5>
+            <div class="assembly-points mb-3">
+              <div class="ap-item"><i class="bi bi-geo-fill text-success"></i><div><strong>Titik A:</strong> Parkiran Utama (Kapasitas 800)</div></div>
+              <div class="ap-item"><i class="bi bi-geo-fill text-success"></i><div><strong>Titik B:</strong> Lapangan Belakang (Kapasitas 600)</div></div>
+              <div class="ap-item"><i class="bi bi-geo-fill text-success"></i><div><strong>Titik C:</strong> Area Kantin Luar (Kapasitas 400)</div></div>
+            </div>
+            <button class="btn btn-sm btn-outline-light w-100" onclick="showToast('Membuka peta evakuasi','info')">
+              <i class="bi bi-map me-1"></i>Lihat Peta Evakuasi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-box">
+        <div class="card-box-header">
+          <h5><i class="bi bi-calendar-check me-2 text-primary"></i>Jadwal Simulasi Keadaan Darurat</h5>
+          <button class="btn btn-sm btn-outline-primary" onclick="showToast('Jadwal simulasi baru','info')"><i class="bi bi-plus-lg me-1"></i>Jadwalkan</button>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-header">
+              <tr><th>Tanggal</th><th>Jenis Simulasi</th><th>Lokasi</th><th>Peserta</th><th>Durasi</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>20 Nov 2024</td><td><i class="bi bi-fire text-danger me-1"></i>Simulasi Kebakaran</td><td>Gedung Produksi</td><td>245 orang</td><td>2 jam</td><td><span class="badge bg-info">Terjadwal</span></td></tr>
+              <tr><td>15 Okt 2024</td><td><i class="bi bi-people text-primary me-1"></i>Simulasi Evakuasi Total</td><td>Seluruh Area</td><td>1.284 orang</td><td>3 jam</td><td><span class="badge bg-success">Selesai</span></td></tr>
+              <tr><td>10 Sep 2024</td><td><i class="bi bi-bandaid text-success me-1"></i>Simulasi P3K</td><td>Klinik Perusahaan</td><td>50 orang</td><td>4 jam</td><td><span class="badge bg-success">Selesai</span></td></tr>
+              <tr><td>05 Agt 2024</td><td><i class="bi bi-droplet text-info me-1"></i>Simulasi Tumpahan Kimia</td><td>Gudang Kimia</td><td>30 orang</td><td>2 jam</td><td><span class="badge bg-success">Selesai</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /emergency -->
+
+    <!-- ══ LIMBAH ══ -->
+    <div id="page-limbah" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-recycle me-2"></i>Pengelolaan Limbah B3</h2>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Form limbah baru','info')"><i class="bi bi-plus-lg me-1"></i>Catat Limbah</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat-card stat-danger"><div class="stat-icon"><i class="bi bi-droplet-fill"></i></div><div class="stat-value">2.4 T</div><div class="stat-label">Limbah B3 Bulan Ini</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-truck-fill"></i></div><div class="stat-value">8</div><div class="stat-label">Pengangkutan</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-archive-fill"></i></div><div class="stat-value">1.2 T</div><div class="stat-label">Dalam Penyimpanan</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-file-earmark-check-fill"></i></div><div class="stat-value">100%</div><div class="stat-label">Kepatuhan Laporan</div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-8">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h5><i class="bi bi-bar-chart-fill me-2 text-primary"></i>Grafik Pengelolaan Limbah B3 2024</h5>
+            </div>
+            <canvas id="chartLimbah" height="120"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-4">
+          <div class="card-box h-100">
+            <h5 class="mb-3" style="font-size:0.88rem;font-weight:700;"><i class="bi bi-list-check me-2 text-warning"></i>Jenis Limbah B3</h5>
+            <div class="limbah-list">
+              <div class="limbah-item"><div class="limbah-dot" style="background:#dc3545"></div><div><div class="limbah-name">Oli Bekas</div><div class="limbah-vol">850 Liter</div></div></div>
+              <div class="limbah-item"><div class="limbah-dot" style="background:#fd7e14"></div><div><div class="limbah-name">Solvent &amp; Thinner</div><div class="limbah-vol">420 Liter</div></div></div>
+              <div class="limbah-item"><div class="limbah-dot" style="background:#ffc107"></div><div><div class="limbah-name">Baterai Bekas (Pb)</div><div class="limbah-vol">124 kg</div></div></div>
+              <div class="limbah-item"><div class="limbah-dot" style="background:#198754"></div><div><div class="limbah-name">Cat &amp; Coating Bekas</div><div class="limbah-vol">280 Liter</div></div></div>
+              <div class="limbah-item"><div class="limbah-dot" style="background:#0dcaf0"></div><div><div class="limbah-name">Lampu TL / Merkuri</div><div class="limbah-vol">48 pcs</div></div></div>
+              <div class="limbah-item"><div class="limbah-dot" style="background:#6c757d"></div><div><div class="limbah-name">Filter Oli &amp; Majun</div><div class="limbah-vol">36 kg</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /limbah -->
+
+    <!-- ══ MONITORING LINGKUNGAN ══ -->
+    <div id="page-monitoring" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-activity me-2"></i>Monitoring Lingkungan Kerja</h2>
+        <div class="d-flex gap-2">
+          <button class="btn btn-sm btn-outline-secondary" onclick="showToast('Data diperbarui','success')"><i class="bi bi-arrow-clockwise me-1"></i>Perbarui</button>
+          <button class="btn btn-sm btn-primary" onclick="showToast('Form input data','info')"><i class="bi bi-plus-lg me-1"></i>Input Data</button>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="monitor-card">
+            <div class="monitor-icon text-warning"><i class="bi bi-soundwave"></i></div>
+            <div class="monitor-title">Kebisingan</div>
+            <div class="monitor-value">82 <span>dB</span></div>
+            <div class="monitor-nab">NAB: 85 dB</div>
+            <div class="monitor-bar"><div class="progress" style="height:6px"><div class="progress-bar bg-warning" style="width:82%"></div></div></div>
+            <div class="monitor-status text-success">✓ Di bawah NAB</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="monitor-card">
+            <div class="monitor-icon text-danger"><i class="bi bi-thermometer-half"></i></div>
+            <div class="monitor-title">Suhu Lingkungan</div>
+            <div class="monitor-value">32 <span>°C</span></div>
+            <div class="monitor-nab">NAB: 30°C</div>
+            <div class="monitor-bar"><div class="progress" style="height:6px"><div class="progress-bar bg-danger" style="width:90%"></div></div></div>
+            <div class="monitor-status text-danger">⚠ Melebihi NAB!</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="monitor-card">
+            <div class="monitor-icon text-primary"><i class="bi bi-brightness-high-fill"></i></div>
+            <div class="monitor-title">Pencahayaan</div>
+            <div class="monitor-value">320 <span>lux</span></div>
+            <div class="monitor-nab">Min: 300 lux</div>
+            <div class="monitor-bar"><div class="progress" style="height:6px"><div class="progress-bar bg-success" style="width:75%"></div></div></div>
+            <div class="monitor-status text-success">✓ Memenuhi Standar</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="monitor-card">
+            <div class="monitor-icon text-success"><i class="bi bi-wind"></i></div>
+            <div class="monitor-title">Kualitas Udara (AQI)</div>
+            <div class="monitor-value">42 <span>AQI</span></div>
+            <div class="monitor-nab">NAB: 100 AQI</div>
+            <div class="monitor-bar"><div class="progress" style="height:6px"><div class="progress-bar bg-success" style="width:42%"></div></div></div>
+            <div class="monitor-status text-success">✓ Sangat Baik</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="card-box-header">
+          <h5><i class="bi bi-graph-up me-2 text-primary"></i>Trend Monitoring 6 Bulan Terakhir</h5>
+          <select class="form-select form-select-sm" style="width:auto">
+            <option>Jun–Nov 2024</option><option>Jan–Jun 2024</option>
+          </select>
+        </div>
+        <canvas id="chartMonitoring" height="100"></canvas>
+      </div>
+    </div><!-- /monitoring -->
+
+    <!-- ══ DOKUMEN K3 ══ -->
+    <div id="page-dokumen" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-folder2-open me-2"></i>Dokumen K3</h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalDokumen')"><i class="bi bi-upload me-1"></i>Upload Dokumen</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+          <div class="doc-cat-card" onclick="showToast('Filter: SOP','info')">
+            <i class="bi bi-file-earmark-text-fill text-primary"></i>
+            <div class="doc-cat-name">SOP</div>
+            <div class="doc-cat-count">24 dokumen</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="doc-cat-card" onclick="showToast('Filter: IK','info')">
+            <i class="bi bi-file-earmark-code-fill text-success"></i>
+            <div class="doc-cat-name">Instruksi Kerja</div>
+            <div class="doc-cat-count">38 dokumen</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="doc-cat-card" onclick="showToast('Filter: Kebijakan','info')">
+            <i class="bi bi-file-earmark-ruled-fill text-warning"></i>
+            <div class="doc-cat-name">Kebijakan K3</div>
+            <div class="doc-cat-count">12 dokumen</div>
+          </div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="doc-cat-card" onclick="showToast('Filter: Formulir','info')">
+            <i class="bi bi-file-earmark-fill text-danger"></i>
+            <div class="doc-cat-name">Formulir K3</div>
+            <div class="doc-cat-count">56 dokumen</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-box">
+        <div class="table-toolbar mb-3">
+          <input type="text" class="form-control form-control-sm" placeholder="🔍 Cari dokumen..." style="max-width:260px">
+          <div class="d-flex gap-2">
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Tipe</option><option>SOP</option><option>IK</option><option>Kebijakan</option><option>Formulir</option>
+            </select>
+            <select class="form-select form-select-sm" style="width:auto">
+              <option>Semua Status</option><option>Aktif</option><option>Review</option><option>Kadaluarsa</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-header">
+              <tr><th>Nama Dokumen</th><th>Tipe</th><th>Versi</th><th>Tanggal</th><th>Pemilik</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><i class="bi bi-file-earmark-pdf-fill text-danger me-2"></i><strong>SOP Penggunaan APD</strong></td>
+                <td><span class="badge bg-primary">SOP</span></td><td>Rev. 3</td><td>01 Nov 2024</td><td>HSE Dept.</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh dokumen','success')"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Edit dokumen','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-file-earmark-word-fill text-primary me-2"></i><strong>IK Penanganan Bahan Kimia</strong></td>
+                <td><span class="badge bg-success">IK</span></td><td>Rev. 2</td><td>15 Okt 2024</td><td>Produksi</td>
+                <td><span class="badge bg-warning text-dark">Review</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh dokumen','success')"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Edit dokumen','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-file-earmark-pdf-fill text-danger me-2"></i><strong>Kebijakan K3 Perusahaan 2024</strong></td>
+                <td><span class="badge bg-warning text-dark">Kebijakan</span></td><td>Rev. 5</td><td>01 Jan 2024</td><td>Direksi</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh dokumen','success')"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Edit dokumen','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><i class="bi bi-file-earmark-fill text-secondary me-2"></i><strong>Form Laporan Insiden (FLI-K3-001)</strong></td>
+                <td><span class="badge bg-danger">Formulir</span></td><td>Rev. 4</td><td>10 Sep 2024</td><td>HSE Dept.</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Unduh dokumen','success')"><i class="bi bi-download"></i></button>
+                  <button class="btn btn-xs btn-outline-warning" onclick="showToast('Edit dokumen','info')"><i class="bi bi-pencil"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /dokumen -->
+
+    <!-- ══ AUDIT K3 ══ -->
+    <div id="page-audit" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-search me-2"></i>Audit K3</h2>
+        <button class="btn btn-primary btn-sm" onclick="showToast('Jadwal audit baru','info')"><i class="bi bi-plus-lg me-1"></i>Jadwalkan Audit</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-md-4"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-calendar-event-fill"></i></div><div class="stat-value">3</div><div class="stat-label">Audit Terjadwal 2024</div></div></div>
+        <div class="col-md-4"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-tools"></i></div><div class="stat-value">18</div><div class="stat-label">Corrective Action Open</div></div></div>
+        <div class="col-md-4"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-graph-up-arrow"></i></div><div class="stat-value">87.5%</div><div class="stat-label">Skor Audit Terakhir</div></div></div>
+      </div>
+      <div class="card-box mb-4">
+        <div class="card-box-header">
+          <h5><i class="bi bi-bar-chart me-2 text-primary"></i>Progress Corrective Action</h5>
+          <span style="font-size:0.75rem;color:var(--text-muted);">Audit Internal Nov 2024</span>
+        </div>
+        <div class="ca-list">
+          <div class="ca-item">
+            <div class="ca-header">
+              <span class="ca-title"><i class="bi bi-tools me-2 text-success"></i>Perbaikan sistem ventilasi gudang B</span>
+              <span class="badge bg-success">95%</span>
+            </div>
+            <div class="progress mt-2" style="height:8px"><div class="progress-bar bg-success" style="width:95%"></div></div>
+            <div class="ca-meta">PIC: Dept. Maintenance &bull; Deadline: 30 Nov 2024 &bull; Status: On Track</div>
+          </div>
+          <div class="ca-item">
+            <div class="ca-header">
+              <span class="ca-title"><i class="bi bi-file-earmark-text me-2 text-warning"></i>Update prosedur penanganan tumpahan kimia B3</span>
+              <span class="badge bg-warning text-dark">60%</span>
+            </div>
+            <div class="progress mt-2" style="height:8px"><div class="progress-bar bg-warning" style="width:60%"></div></div>
+            <div class="ca-meta">PIC: HSE Officer &bull; Deadline: 15 Des 2024 &bull; Status: In Progress</div>
+          </div>
+          <div class="ca-item">
+            <div class="ca-header">
+              <span class="ca-title"><i class="bi bi-sign-stop me-2 text-danger"></i>Pemasangan rambu K3 tambahan area produksi</span>
+              <span class="badge bg-danger">25%</span>
+            </div>
+            <div class="progress mt-2" style="height:8px"><div class="progress-bar bg-danger" style="width:25%"></div></div>
+            <div class="ca-meta">PIC: Dept. GA &bull; Deadline: 31 Des 2024 &bull; Status: Delayed</div>
+          </div>
+          <div class="ca-item">
+            <div class="ca-header">
+              <span class="ca-title"><i class="bi bi-person-badge me-2 text-primary"></i>Refresher training LOTO untuk operator mesin</span>
+              <span class="badge bg-info">40%</span>
+            </div>
+            <div class="progress mt-2" style="height:8px"><div class="progress-bar bg-info" style="width:40%"></div></div>
+            <div class="ca-meta">PIC: HSE Dept. &bull; Deadline: 20 Des 2024 &bull; Status: In Progress</div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /audit -->
+
+    <!-- ══ LAPORAN & ANALITIK ══ -->
+    <div id="page-laporan" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-bar-chart-line me-2"></i>Laporan &amp; Analitik</h2>
+        <div class="d-flex gap-2 flex-wrap">
+          <select class="form-select form-select-sm" style="width:auto">
+            <option>November 2024</option><option>Oktober 2024</option><option>2024 (Tahunan)</option>
+          </select>
+          <button class="btn btn-sm btn-outline-success" onclick="showToast('Mengunduh Excel...','success')"><i class="bi bi-file-earmark-excel me-1"></i>Excel</button>
+          <button class="btn btn-sm btn-danger" onclick="showToast('Mengunduh PDF...','info')"><i class="bi bi-file-earmark-pdf me-1"></i>PDF</button>
+        </div>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3"><div class="stat-card stat-danger"><div class="stat-icon"><i class="bi bi-graph-down"></i></div><div class="stat-value">12</div><div class="stat-label">Total Insiden 2024</div><div class="stat-change down"><i class="bi bi-arrow-down"></i>25% vs 2023</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-success"><div class="stat-icon"><i class="bi bi-shield-check-fill"></i></div><div class="stat-value">94.2%</div><div class="stat-label">Kepatuhan APD</div><div class="stat-change up"><i class="bi bi-arrow-up"></i>+2.1%</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-primary"><div class="stat-icon"><i class="bi bi-clipboard-data-fill"></i></div><div class="stat-value">24/26</div><div class="stat-label">Inspeksi Selesai</div><div class="stat-change up"><i class="bi bi-arrow-up"></i>92.3%</div></div></div>
+        <div class="col-6 col-md-3"><div class="stat-card stat-warning"><div class="stat-icon"><i class="bi bi-mortarboard-fill"></i></div><div class="stat-value">847</div><div class="stat-label">Karyawan Terlatih</div><div class="stat-change up"><i class="bi bi-arrow-up"></i>66%</div></div></div>
+      </div>
+      <div class="row g-3">
+        <div class="col-lg-6">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h5><i class="bi bi-graph-up me-2 text-primary"></i>Tren Insiden 2023 vs 2024</h5>
+            </div>
+            <canvas id="chartTrendInsiden" height="140"></canvas>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="card-box">
+            <div class="card-box-header">
+              <h5><i class="bi bi-bar-chart me-2 text-success"></i>Kepatuhan APD per Divisi</h5>
+            </div>
+            <canvas id="chartApdDivisi" height="140"></canvas>
+          </div>
+        </div>
+      </div>
+    </div><!-- /laporan -->
+
+    <!-- ══ MANAJEMEN PENGGUNA ══ -->
+    <div id="page-pengguna" class="page-section d-none">
+      <div class="page-title">
+        <h2><i class="bi bi-person-gear me-2"></i>Manajemen Pengguna</h2>
+        <button class="btn btn-primary btn-sm" onclick="openModal('modalUser')"><i class="bi bi-plus-lg me-1"></i>Tambah Pengguna</button>
+      </div>
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-md-2"><div class="role-card"><div class="role-icon text-danger"><i class="bi bi-shield-lock-fill"></i></div><div class="role-name">Admin</div><div class="role-count">2</div></div></div>
+        <div class="col-6 col-md-2"><div class="role-card"><div class="role-icon text-warning"><i class="bi bi-person-badge-fill"></i></div><div class="role-name">HSE Officer</div><div class="role-count">8</div></div></div>
+        <div class="col-6 col-md-2"><div class="role-card"><div class="role-icon text-primary"><i class="bi bi-person-fill-up"></i></div><div class="role-name">Manager</div><div class="role-count">12</div></div></div>
+        <div class="col-6 col-md-2"><div class="role-card"><div class="role-icon text-success"><i class="bi bi-person-check-fill"></i></div><div class="role-name">Supervisor</div><div class="role-count">45</div></div></div>
+        <div class="col-6 col-md-2"><div class="role-card"><div class="role-icon text-info"><i class="bi bi-person-fill"></i></div><div class="role-name">Employee</div><div class="role-count">1.217</div></div></div>
+        <div class="col-6 col-md-2"><div class="role-card"><div class="role-icon text-secondary"><i class="bi bi-person-x-fill"></i></div><div class="role-name">Nonaktif</div><div class="role-count">24</div></div></div>
+      </div>
+      <div class="card-box">
+        <div class="table-toolbar mb-3">
+          <input type="text" class="form-control form-control-sm" placeholder="🔍 Cari pengguna..." style="max-width:260px">
+          <select class="form-select form-select-sm" style="width:auto">
+            <option>Semua Role</option><option>Admin</option><option>HSE Officer</option><option>Manager</option><option>Supervisor</option><option>Employee</option>
+          </select>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-header">
+              <tr><th>Pengguna</th><th>Email</th><th>Role</th><th>Divisi</th><th>Login Terakhir</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-danger">AU</div>Admin User</div></td>
+                <td style="font-size:0.82rem;">admin@k3u.com</td>
+                <td><span class="badge bg-danger">Admin</span></td>
+                <td>IT / K3</td><td style="font-size:0.78rem;">Hari ini, 08:30</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit pengguna','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Nonaktifkan akun?','warning')"><i class="bi bi-lock"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-warning">SR</div>Siti Rahayu</div></td>
+                <td style="font-size:0.82rem;">siti.r@k3u.com</td>
+                <td><span class="badge bg-warning text-dark">HSE Officer</span></td>
+                <td>K3</td><td style="font-size:0.78rem;">Hari ini, 07:45</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit pengguna','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Nonaktifkan akun?','warning')"><i class="bi bi-lock"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar bg-success">RS</div>Rudi Santoso</div></td>
+                <td style="font-size:0.82rem;">rudi.s@k3u.com</td>
+                <td><span class="badge bg-success">Supervisor</span></td>
+                <td>Produksi</td><td style="font-size:0.78rem;">Kemarin, 16:20</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit pengguna','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Nonaktifkan akun?','warning')"><i class="bi bi-lock"></i></button>
+                </div></td>
+              </tr>
+              <tr>
+                <td><div class="d-flex align-items-center gap-2"><div class="mini-avatar" style="background:#6f42c1;">BW</div>Budi Wijaya</div></td>
+                <td style="font-size:0.82rem;">budi.w@k3u.com</td>
+                <td><span class="badge bg-info">Employee</span></td>
+                <td>Produksi</td><td style="font-size:0.78rem;">2 hari lalu</td>
+                <td><span class="badge bg-success">Aktif</span></td>
+                <td><div class="action-btns">
+                  <button class="btn btn-xs btn-outline-primary" onclick="showToast('Edit pengguna','info')"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-xs btn-outline-danger" onclick="showToast('Nonaktifkan akun?','warning')"><i class="bi bi-lock"></i></button>
+                </div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div><!-- /pengguna -->
+
+  </main>
+</div><!-- /mainApp -->
+
+<!-- ══════════════════════════════════
+     MODALS
+══════════════════════════════════ -->
+
+<!-- Modal Lapor Insiden -->
+<div class="modal fade" id="modalInsiden" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-danger text-white">
+        <h5 class="modal-title"><i class="bi bi-exclamation-triangle-fill me-2"></i>Lapor Insiden Baru</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Tanggal &amp; Waktu Kejadian *</label><input type="datetime-local" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Lokasi Kejadian *</label><input type="text" class="form-control" placeholder="Contoh: Gedung Produksi A, Lantai 2"></div>
+          <div class="col-md-6"><label class="form-label">Nama Pelapor *</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Korban / Pihak Terlibat</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Kategori Insiden *</label>
+            <select class="form-select">
+              <option>Kecelakaan Kerja</option><option>Hampir Celaka (Near Miss)</option>
+              <option>Penyakit Akibat Kerja</option><option>Kebakaran</option><option>Tumpahan Bahan Kimia</option>
+            </select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Tingkat Risiko *</label>
+            <select class="form-select">
+              <option>Kritis</option><option>Tinggi</option><option>Sedang</option><option>Rendah</option>
+            </select>
+          </div>
+          <div class="col-12"><label class="form-label">Deskripsi Kejadian *</label><textarea class="form-control" rows="4" placeholder="Jelaskan kronologi kejadian secara detail, termasuk faktor-faktor yang berkontribusi..."></textarea></div>
+          <div class="col-12"><label class="form-label">Upload Foto Kejadian</label><input type="file" class="form-control" accept="image/*" multiple></div>
+          <div class="col-12"><label class="form-label">Tindakan Segera yang Dilakukan</label><textarea class="form-control" rows="3" placeholder="Pertolongan pertama, evakuasi, isolasi area, dll..."></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-danger" onclick="showToast('Laporan insiden terkirim!','success');bootstrap.Modal.getInstance(document.getElementById('modalInsiden')).hide()">
+          <i class="bi bi-send-fill me-1"></i>Kirim Laporan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Karyawan -->
+<div class="modal fade" id="modalKaryawan" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--navy);color:#fff;">
+        <h5 class="modal-title"><i class="bi bi-person-plus-fill me-2"></i>Tambah Data Karyawan</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">NIK Karyawan *</label><input type="text" class="form-control" placeholder="E006"></div>
+          <div class="col-md-6"><label class="form-label">Nama Lengkap *</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Divisi *</label>
+            <select class="form-select"><option>Produksi</option><option>Gudang</option><option>K3</option><option>Kantor</option><option>Maintenance</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Jabatan *</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Tanggal Bergabung</label><input type="date" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Email</label><input type="email" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">No. HP / WhatsApp</label><input type="tel" class="form-control" placeholder="08xx-xxxx-xxxx"></div>
+          <div class="col-md-6"><label class="form-label">Status</label>
+            <select class="form-select"><option>Aktif</option><option>Tidak Aktif</option><option>Cuti</option></select>
+          </div>
+          <div class="col-12">
+            <label class="form-label">Riwayat Pelatihan K3</label>
+            <div class="row g-2">
+              <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:0.82rem;">K3 Dasar</label></div></div>
+              <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:0.82rem;">P3K</label></div></div>
+              <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:0.82rem;">Tanggap Darurat</label></div></div>
+              <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:0.82rem;">Penanganan Kimia B3</label></div></div>
+              <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:0.82rem;">Kerja di Ketinggian</label></div></div>
+              <div class="col-6 col-md-4"><div class="form-check"><input class="form-check-input" type="checkbox"><label class="form-check-label" style="font-size:0.82rem;">K3 Listrik</label></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="showToast('Data karyawan tersimpan!','success');bootstrap.Modal.getInstance(document.getElementById('modalKaryawan')).hide()">
+          <i class="bi bi-save me-1"></i>Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal HIRA -->
+<div class="modal fade" id="modalHIRA" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-warning text-dark">
+        <h5 class="modal-title"><i class="bi bi-diagram-3-fill me-2"></i>Tambah Identifikasi Bahaya (HIRA)</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Lokasi / Area *</label><input type="text" class="form-control" placeholder="Contoh: Workshop, Gudang Kimia"></div>
+          <div class="col-md-6"><label class="form-label">Jenis Pekerjaan</label><input type="text" class="form-control" placeholder="Contoh: Pengelasan, Pengangkatan Manual"></div>
+          <div class="col-12"><label class="form-label">Identifikasi Bahaya *</label><textarea class="form-control" rows="3" placeholder="Jelaskan bahaya yang teridentifikasi secara spesifik..."></textarea></div>
+          <div class="col-md-6"><label class="form-label">Potensi Akibat</label><textarea class="form-control" rows="2" placeholder="Dampak jika bahaya tidak dikendalikan..."></textarea></div>
+          <div class="col-md-3">
+            <label class="form-label">Kemungkinan (1–5) *</label>
+            <input type="number" class="form-control" min="1" max="5" id="hiraKemungkinan" oninput="calcRisk()" placeholder="1–5">
+          </div>
+          <div class="col-md-3">
+            <label class="form-label">Keparahan (1–5) *</label>
+            <input type="number" class="form-control" min="1" max="5" id="hiraKeparahan" oninput="calcRisk()" placeholder="1–5">
+          </div>
+          <div class="col-12">
+            <label class="form-label">Skor &amp; Level Risiko</label>
+            <div class="risk-result" id="riskResult"><span class="text-muted">Isi kemungkinan &amp; keparahan untuk menghitung skor</span></div>
+          </div>
+          <div class="col-12"><label class="form-label">Rekomendasi Pengendalian</label><textarea class="form-control" rows="3" placeholder="Hierarki pengendalian: Eliminasi → Substitusi → Rekayasa Teknik → Administratif → APD"></textarea></div>
+          <div class="col-md-6"><label class="form-label">PIC / Penanggung Jawab</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Target Penyelesaian</label><input type="date" class="form-control"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-warning text-dark" onclick="showToast('HIRA tersimpan!','success');bootstrap.Modal.getInstance(document.getElementById('modalHIRA')).hide()">
+          <i class="bi bi-save me-1"></i>Simpan HIRA
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal APD -->
+<div class="modal fade" id="modalAPD" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header bg-success text-white">
+        <h5 class="modal-title"><i class="bi bi-shield-plus-fill me-2"></i>Tambah Data APD</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label">Nama APD *</label><input type="text" class="form-control" placeholder="Contoh: Helm Keselamatan MSA"></div>
+          <div class="col-md-6"><label class="form-label">Kategori *</label>
+            <select class="form-select">
+              <option>Pelindung Kepala</option><option>Pelindung Mata</option><option>Pelindung Wajah</option>
+              <option>Pelindung Pernapasan</option><option>Pelindung Tangan</option><option>Pelindung Kaki</option>
+              <option>Pelindung Tubuh</option><option>Pelindung Jatuh</option>
+            </select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Jumlah Stok *</label><input type="number" class="form-control" min="0" placeholder="0"></div>
+          <div class="col-md-6"><label class="form-label">Masa Berlaku</label><input type="date" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Standar / Sertifikasi</label><input type="text" class="form-control" placeholder="SNI / CE / ANSI"></div>
+          <div class="col-12"><label class="form-label">Keterangan</label><textarea class="form-control" rows="2"></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-success" onclick="showToast('APD berhasil ditambahkan!','success');bootstrap.Modal.getInstance(document.getElementById('modalAPD')).hide()">
+          <i class="bi bi-save me-1"></i>Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Inspeksi -->
+<div class="modal fade" id="modalInspeksi" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-header bg-info text-white">
+        <h5 class="modal-title"><i class="bi bi-clipboard-plus-fill me-2"></i>Buat Jadwal Inspeksi</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Nama Inspeksi *</label><input type="text" class="form-control" placeholder="Inspeksi Rutin Gedung A"></div>
+          <div class="col-md-6"><label class="form-label">Tanggal Inspeksi *</label><input type="date" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Petugas Inspeksi *</label>
+            <select class="form-select"><option>Siti Rahayu</option><option>Ahmad Hidayat</option><option>Rudi Santoso</option><option>Budi Wijaya</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Area / Lokasi *</label><input type="text" class="form-control" placeholder="Gedung, lantai, area spesifik"></div>
+          <div class="col-12">
+            <label class="form-label fw-semibold">Checklist Item Inspeksi</label>
+            <div class="checklist-builder">
+              <div class="checklist-item d-flex gap-2 mb-2">
+                <input type="text" class="form-control form-control-sm" placeholder="Contoh: Kondisi APAR">
+                <button class="btn btn-sm btn-outline-danger" onclick="this.closest('.checklist-item').remove()"><i class="bi bi-x"></i></button>
+              </div>
+              <div class="checklist-item d-flex gap-2 mb-2">
+                <input type="text" class="form-control form-control-sm" placeholder="Contoh: Rambu K3 terpasang">
+                <button class="btn btn-sm btn-outline-danger" onclick="this.closest('.checklist-item').remove()"><i class="bi bi-x"></i></button>
+              </div>
+              <button class="btn btn-sm btn-outline-primary mt-1" onclick="addChecklistItem()">
+                <i class="bi bi-plus me-1"></i>Tambah Item
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-info text-white" onclick="showToast('Jadwal inspeksi tersimpan!','success');bootstrap.Modal.getInstance(document.getElementById('modalInspeksi')).hide()">
+          <i class="bi bi-save me-1"></i>Simpan Jadwal
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Upload Dokumen -->
+<div class="modal fade" id="modalDokumen" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--navy);color:#fff;">
+        <h5 class="modal-title"><i class="bi bi-file-earmark-arrow-up-fill me-2"></i>Upload Dokumen K3</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label">Nama Dokumen *</label><input type="text" class="form-control" placeholder="Masukkan nama dokumen"></div>
+          <div class="col-md-6"><label class="form-label">Tipe Dokumen *</label>
+            <select class="form-select"><option>SOP</option><option>Instruksi Kerja</option><option>Kebijakan</option><option>Formulir</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Nomor Versi</label><input type="text" class="form-control" placeholder="Rev. 1"></div>
+          <div class="col-12">
+            <label class="form-label">Upload File *</label>
+            <div class="upload-area" onclick="document.getElementById('docFile').click()">
+              <i class="bi bi-cloud-arrow-up-fill" style="font-size:2.5rem;color:var(--orange)"></i>
+              <p class="mt-2 mb-1" style="font-size:0.85rem;font-weight:600;">Klik atau drag &amp; drop file di sini</p>
+              <small style="color:var(--text-muted);">Format: PDF, DOCX, XLSX — Maksimum 10MB</small>
+              <input type="file" id="docFile" class="d-none" accept=".pdf,.docx,.xlsx">
+            </div>
+          </div>
+          <div class="col-12"><label class="form-label">Keterangan</label><textarea class="form-control" rows="2" placeholder="Deskripsi singkat dokumen..."></textarea></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="showToast('Dokumen berhasil diupload!','success');bootstrap.Modal.getInstance(document.getElementById('modalDokumen')).hide()">
+          <i class="bi bi-upload me-1"></i>Upload
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah User -->
+<div class="modal fade" id="modalUser" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header" style="background:var(--navy);color:#fff;">
+        <h5 class="modal-title"><i class="bi bi-person-plus-fill me-2"></i>Tambah Pengguna Baru</h5>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label">Nama Lengkap *</label><input type="text" class="form-control"></div>
+          <div class="col-md-6"><label class="form-label">Email *</label><input type="email" class="form-control" placeholder="nama@k3u.com"></div>
+          <div class="col-md-6"><label class="form-label">Role *</label>
+            <select class="form-select"><option>Admin</option><option>HSE Officer</option><option>Manager</option><option>Supervisor</option><option>Employee</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Divisi</label>
+            <select class="form-select"><option>K3</option><option>Produksi</option><option>Gudang</option><option>Kantor</option><option>Maintenance</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Password Awal</label><input type="password" class="form-control" placeholder="Min. 8 karakter"></div>
+          <div class="col-12">
+            <div class="form-check form-switch">
+              <input class="form-check-input" type="checkbox" id="sendActivation" checked>
+              <label class="form-check-label" for="sendActivation" style="font-size:0.82rem;">Kirim email aktivasi ke pengguna</label>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button type="button" class="btn btn-primary" onclick="showToast('Pengguna baru ditambahkan!','success');bootstrap.Modal.getInstance(document.getElementById('modalUser')).hide()">
+          <i class="bi bi-save me-1"></i>Simpan
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCRIPTS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
